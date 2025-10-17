@@ -1,5 +1,6 @@
-import "./style.css";
 import personListModule from "./personList";
+import "./style.css";
+import type { Component } from "./types/Component";
 import type { Person } from "./types/Person";
 import type { Post } from "./types/Post";
 
@@ -19,8 +20,8 @@ const PERSONS_WITH_POSTS = PERSONS.map((person) => ({
   posts: POSTS.filter((post) => post.author === person.name),
 }));
 
-const render = (component: () => string, selector = "#app") => {
-  document.querySelector(selector)!.innerHTML = component();
+const render = (component: Component, selector = "#app") => {
+  document.querySelector(selector)!.innerHTML = component({});
 };
 
 render(() => personListModule(PERSONS_WITH_POSTS));

@@ -1,6 +1,7 @@
+import type { Component } from "./types/Component";
 import type { PersonWithPosts } from "./types/PersonWithPosts";
 
-export const person = ({ name, bio, posts }: PersonWithPosts) => {
+export const person: Component<PersonWithPosts> = ({ name, bio, posts }) => {
   return `<h2>${name}</h2>
   <p>${bio}</p>
   <ul>
